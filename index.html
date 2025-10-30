@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Control de Producción</title>
+  <style>
+    body {
+      background-color: #eaf4f4;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 20px;
+      color: #1d3557;
+    }
+
+    .contenedor {
+      width: 70%;
+      background: white;
+      margin: 25px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th {
+      background-color: #457b9d;
+      color: white;
+      padding: 10px;
+      text-transform: uppercase;
+    }
+
+    td {
+      background-color: #f8f9fa;
+      padding: 8px;
+      text-align: center;
+      color: #333;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #e9f5f5;
+    }
+
+    tr:hover td {
+      background-color: #d0ecec;
+      transition: 0.3s;
+    }
+
+    th, td {
+      border: 1px solid #c7e0e0;
+    }
+
+    .totales {
+      background-color: #457b9d;
+      color: white;
+      font-weight: bold;
+    }
+
+    .info-operario {
+      color: #1d3557;
+      font-weight: bold;
+      margin: 20px auto 10px auto;
+      font-size: 16px;
+    }
+
+    .rendimiento {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Control de Producción</h1>
+  <div class="contenedor" id="contenedor"></div>
+
+  <script>
+    const operario = prompt("Ingrese el nombre del operario:")
+    const produccion = []
+    let continuar = "si"
+
+    while (continuar.toLowerCase() === "si") {
+      let producto = prompt("Ingrese el tipo de producto (A, B o C):")
+      let costoUnitario = 0
+
+      switch (producto.toUpperCase()) {
+        case "A":
+          costoUnitario = 5000
+          producto = "Componente A"
+          break
+        case "B":
+          costoUnitario = 7000
+          producto = "Componente B"
+          break
+        case "C":
+          costoUnitario = 10000
+          producto = "Componente C"
+          break
+        default:
+          alert("Producto inválido, se asigna Componente A")
+          costoUnitario = 5000
+          producto = "Componente A"
+      }
+
+      const piezas = parseInt(prompt("Ingrese piezas producidas hoy:"))
+      produccion.push({ producto, piezas, costo: costoUnitario })
+      continuar = prompt("¿Registrar otro día? (si/no)")
+    }
+
+    let totalPiezas = 0
+    let costoTotal = 0
+
+    for (const p of produccion) {
+      totalPiezas += p.piezas
+      costoTotal += p.piezas * p.costo
+    }
+
+    let rendimiento = ""
+    let color = ""
+
+    if (totalPiezas < 50) {
+      rendimiento = "Bajo rendimiento"
+      color = "red"
+    } else if (totalPiezas <= 100) {
+      rendimiento = "Rendimiento aceptable"
+      color = "orange"
+    } else {
+      rendimiento = "Rendimiento excelente"
+      color = "green"
+    }
+
+    let tabla = `
+      <table>
+        <tr>
+          <th>Día</th>
+          <th>Producto</th>
+          <th>Piezas</th>
+          <th>Costo Unitario</th>
+          <th>Costo Total Día</th>
+        </tr>
+        ${produccion.map((p, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${p.producto}</td>
+            <td>${p.piezas}</td>
+            <td>$${p.costo}</td>
+            <td>$${p.piezas * p.costo}</td>
+          </tr>
+        `).join('')}
+        <tr class="totales">
+          <td colspan="2">Totales</td>
+          <td>${totalPiezas}</td>
+          <td></td>
+          <td>$${costoTotal}</td>
+        </tr>
+      </table>
+
+      <div class="info-operario">Operario: ${operario}</div>
+      <span class="rendimiento" style="color:${color}">Rendimiento: ${rendimiento}</span>
+    `
+
+    document.getElementById("contenedor").innerHTML = tabla
+  </script>
+
+</body>
+</html>
